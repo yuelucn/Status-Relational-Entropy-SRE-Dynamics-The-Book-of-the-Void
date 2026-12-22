@@ -14579,7 +14579,7 @@ The content falls into two major categories: reproducible technical materials in
 > Abstract: Within the SRE‑Dynamics framework, spacetime, mass, and Newton’s gravitational constant are interpreted as macroscopically emergent statistical metrics arising from the expansion of dimensionless binary matrices. Conventional time flow possesses no fundamental primitive status; it is essentially the discrete‑step count and metabolic overhead required to maintain global causal consistency. Addressing algebraic bottlenecks such as metric divergence, spatial dissolution, and gravitational attenuation that emerge during ultra‑large‑scale cosmic evolution, this paper puts forward the Sovereign‑Universe Tree‑of‑Life Protocol hypothesis. It describes the mechanism whereby local highly‑coherent sub‑spaces undergo non‑linear cascading rupture, decouple, and generate independent sovereign matrix root seeds. It derives the underlying discrete‑evolution step‑count corresponding to the 13.8‑billion‑year macroscopic cosmic age, and explains how high‑order topological features are inherited in the form of algebraic residuals. Cosmic rebirth is reinterpreted as a self‑optimising helical‑iterative process at the topological level. Placed as the opening manuscript because the author holds the view that the universe has undergone multiple generative iterations, and that the next cosmic reproduction represents humanity’s ultimate mission.
 
 2. **Inspired‑Multipath‑Topological‑Flow‑Purification Architecture and Local‑Operator Implementation**
-> Abstract: This paper presents a locally‑confined, low‑computational‑cost general‑purpose mathematical toolkit for multipath topological‑flow purification, avoiding high complexity and boundary‑truncation errors introduced by global‑matrix reconstruction. Local multi‑channel tracking nodes are abstracted as discrete cross‑spectral operators. Rank‑variation of 2 × 2 complex‑Hermitian matrices is used to distinguish direct causal flows from chaotic multipath superposition. Combined with first‑order closed‑form analytical solutions and RMT‑inspired sieves for the Gaussian‑Unitary‑Ensemble and Poisson distributions, streaming masks are constructed to suppress noise and multipath interference. Standardised streaming‑operator execution protocols are provided for application‑scenarios including next‑generation‑communication base‑bands and coherent‑radar jamming suppression. The author has deployed this toolkit in real‑world operational tasks and achieved favourable practical outcomes.
+> Abstract: Inspired by SRE Dynamics, this paper presents a localized, low-computational-cost multipath topological-flow purification architecture proposal. Complex responses of two adjacent channels form a $2\times2$ complex Hermitian cross-spectral matrix $M(f)$, and the magnitude-squared coherence $\gamma^2=|\langle X_0X_1^*\rangle|^2/(\langle|X_0|^2\rangle\langle|X_1|^2\rangle)$ — equivalently the rank condition $\det M=0$ — serves as the primary discriminator between single-path coherent flow and multipath/incoherent superposition. The normalized eigenvalue spacing $s$ and condition number $\kappa$ are demoted to auxiliary features, and the RMT/GUE/Poisson mapping is retained only as a heuristic. The paper further provides a streaming-operator execution protocol, the conditional scope in which local methods can outperform global ones, and a reproducible experimental validation plan. The present version is a self-consistent, testable architecture proposal; no experimental validation is claimed.
 
 3. **Research on Multipath‑Interference Pre‑Processing Algorithm for Fjord Underwater‑Acoustic Communication Based on SRE Topological Operators**
 > Abstract: Targeting severe multipath reflection and strong time‑variant fading in shallow‑sea fjord acoustic channels, an SRE‑topology‑pipeline underwater‑acoustic time‑frequency pre‑processing algorithm is designed using real‑world Nordic‑fjord measured datasets. An energy‑complex‑valued dual‑path architecture is proposed, which preserves full phase information required for OFDM demodulation while suppressing multipath clutter. A complete post‑processing chain is integrated: CFAR peak‑detection, ZF zero‑forcing equalisation, symbol‑level MRC diversity combining, and false‑alarm filtering. Full‑pipeline validation is performed on measured dual‑hydrophone waveforms across LF / MF / HF three frequency bands. Quantitative metrics including multipath‑suppression ratio, BER, and diversity gain are reported. Applicable conditions and performance limits under high‑noise high‑frequency conditions are clarified. This algorithm can be deployed for front‑end processing in underwater embedded receivers.
@@ -14735,145 +14735,329 @@ Given heavy mathematical abstraction and intrinsic non‑observability of cross�
 <div style="page-break-after: always;"></div>
 
 # A SRE‑Dynamics Inspired Multipath Topological Flow Purification Architecture and Localized Operator Implementation
-**Version**: 1.0
 
-> Related references:
-> https://doi.org/10.5281/zenodo.19935370
-> https://doi.org/10.5281/zenodo.20344105
-> https://doi.org/10.5281/zenodo.20301819
+**Version**: 1.1 (criterion revision)
+
+> Revision note: This version keeps the local $2\times2$ cross-spectral matrix and streaming architecture of version 1.0, but replaces the normalized eigenvalue spacing $s$ by the magnitude-squared coherence $\gamma^2$ as the primary single-path/multipath discriminator. $s$ and the condition number $\kappa$ are retained only as auxiliary features. The RMT/GUE/Poisson mapping is downgraded to a heuristic; the scope where local methods can outperform global ones is made explicit; an experimental validation protocol is supplied. No experimental validation is claimed.
 
 ## Abstract
-Based on the conceptual framework of Status‑Relational‑Entropy (SRE) Dynamics, this paper presents a localized, computationally‑efficient multipath topological‑flow purification architecture together with a universal mathematical toolbox. In highly‑distributed networks, conventional global multipath‑cancellation approaches suffer from heavy computational complexity and boundary‑truncation artifacts because they rely on a complete global connectivity matrix. Breaking global prior‑constraints, this framework abstracts the localized multipath‑propagation network into a discrete cross‑spectral operator. By evaluating rank‑variation and eigenspace configurations of a $2\times 2$ local correlation matrix, the method cleanly discriminates single‑path direct causal flows (rank‑1 degeneracy) from chaotic multipath superpositions (full‑rank expansion). Making use of first‑order algebraic closed‑form solutions, it introduces a heuristic topological sieve inspired by the Gaussian Unitary Ensemble (GUE) and Poisson distributions from Random‑Matrix Theory (RMT). Finally, the paper demonstrates the full stream‑execution pipeline, delivering an ultra‑low‑latency solution for modern signal‑ and information‑processing tasks.
 
-**Keywords**: SRE Dynamics; Eigenspace Rank Variation; First‑Order Closed‑Form Solution; Heuristic Sieve; Multipath Purification; Stream Operator
+Using the conceptual framework of Status–Relational Entropy (SRE) Dynamics, this paper presents a local, low-latency architecture for multipath topological flow purification. The complex responses of two adjacent channels are used to form a $2\times2$ complex Hermitian cross-spectral matrix $M(f)$. The single-path coherent flow is separated from multipath/incoherent superposition by the rank–coherence criterion
 
-## 1 Introduction and Network‑Theoretic Multipath Mapping
-### 1.1 The Global Truncation Challenge in SRE Dynamics
-According to the principles of Status‑Relational‑Entropy (SRE) Dynamics, fundamental structural constraints for propagation networks are emergent cumulative outcomes of large‑number statistics. In engineering practice, attempting to reconstruct or solve the full‑propagation matrix globally leads to dimensional explosion and unavoidable mathematical distortion. Consequently, developing localized probability‑domain hedging tools that bypass global‑matrix dependencies is essential for real‑world deployment.
+$$
+\gamma^2(f)
+=
+\frac{|\langle X_0X_1^*\rangle|^2}
+{\langle|X_0|^2\rangle\langle|X_1|^2\rangle},
+\qquad
+\det M(f)=AB(1-\gamma^2(f)).
+$$
 
-### 1.2 Multi‑Channel Topological‑Flow Mapping
-A localized multi‑channel information‑tracking node is abstracted as a discrete cross‑spectral operator; the propagation environment is modelled via complex‑response vectors across channels:
+When $\gamma^2\to1$, $\det M\to0$ and the matrix is rank‑1; when $\gamma^2<1$, the matrix is full rank. This criterion is invariant under channel gain scaling and directly corresponds to matrix rank. The normalized eigenvalue spacing $s$ used in version 1.0 is affected by power imbalance and ensemble normalization and is no longer the primary discriminator. The closed-form solution, streaming mask, and local processing architecture are retained; the applicability limits of localization and an experimental validation protocol are given.
 
-- **Prime Direct Causal Path**: Characterized by perfect linear coherence between adjacent observation nodes. Within the topological feature‑space it behaves as a fully‑correlated signal‑flow, driving the local matrix toward a rank‑deficient state.
-- **Composite Multipath Chaos**: Originates from incoherent reflections, scattering, or dynamical feedback‑loops. It injects uncorrelated phase‑components and pushes the localized topological‑operator toward full‑rank expansion.
+**Keywords**: SRE dynamics; multipath purification; local cross-spectral matrix; magnitude-squared coherence; matrix rank; streaming operator; coherence detection
 
-## 2 Localized Complex Feature‑Space Operator and Rank‑Variation Mechanics
-### 2.1 Cross‑Spectral Matrix Formulation
-Let $X_{0}(f)$ and $X_{1}(f)$ denote complex‑response samples captured at two neighbouring observation channels within the generalized spectral domain. The localized topological cross‑spectral matrix $M(f)$ is constructed as the expectation of their outer product:
+## 0 Revision Summary (1.0 → 1.1)
+
+1. **Primary criterion**: single-path/multipath is determined by $\gamma^2$ or the equivalent $\det M$, not by $s$.
+2. **Auxiliary features**: $s=\Delta\lambda/E[\Delta\lambda]$ and $\kappa$ are auxiliary only; $\kappa$ is monotone in coherence only after channel power normalization.
+3. **RMT bridge**: the $s$-to-GUE/Poisson mapping of version 1.0 is retained only as a heuristic, not as a primary decision rule.
+4. **Local vs global**: the conditions under which localization has an advantage (low latency, nonstationarity, large arrays) are stated; the advantages of the global coherence matrix (multi-source resolution, statistical efficiency) are also stated.
+5. **Validation boundary**: claims of “robust verification” are removed; a reproducible validation protocol is given, without claiming measured results.
+
+---
+
+## 1 Introduction and Multipath Mapping
+
+### 1.1 Difficulty of Global Processing
+
+SRE Dynamics views a propagation network as a statistical structure formed by many local relations. In engineering, constructing and inverting a full $N\times N$ propagation matrix has three costs:
+
+- dimension explosion;
+- loss of transient/nonstationary multipath structure due to global averaging;
+- distributed/edge nodes cannot obtain globally synchronized data.
+
+Thus a local $2\times2$ cross-spectral matrix between adjacent channels is a low-latency, streaming-friendly approximation. However, **localization is not universally better than globalization**; it sacrifices global statistical efficiency and multi-source resolution. Its advantage holds only under the conditions in §5.
+
+### 1.2 Multipath Mapping
+
+- **Direct causal path**: adjacent channels are approximately linearly coherent; the local cross-spectral matrix is approximately rank‑1.
+- **Complex multipath**: incoherent reflections, scattering, or feedback introduce uncorrelated components; the matrix becomes full rank.
+
+---
+
+## 2 Local Complex Feature-Space Operator and Rank Change
+
+### 2.1 Cross-Spectral Matrix
+
+Let $X_0(f),X_1(f)$ be the complex responses of two adjacent channels. Define
+
 $$
 M(f)=E\left[
-\begin{pmatrix}
-X_{0}\\
-X_{1}
-\end{pmatrix}
-\begin{pmatrix}
-X_{0}^{*} & X_{1}^{*}
-\end{pmatrix}
+\begin{pmatrix}X_0\\ X_1\end{pmatrix}
+\begin{pmatrix}X_0^* & X_1^*\end{pmatrix}
 \right]
 =
 \begin{pmatrix}
-\langle\lvert X_{0}\rvert ^{2}\rangle & \langle X_{0}X_{1}^{*}\rangle\\
-\langle X_{1}X_{0}^{*}\rangle & \langle\lvert X_{1}\rvert ^{2}\rangle
-\end{pmatrix}
-$$
-where $*$ stands for complex conjugation, and $\langle\,\cdot\,\rangle$ denotes local statistical smoothing over a narrow spatial or iterative window. By definition $M(f)$ is a complex Hermitian matrix satisfying $M=M^{*}$.
-
-### 2.2 Algebraic Mechanics of Eigenspace Rank Variation
-The internal structural state of $M(f)$ governs classification of topological‑flow behaviour:
-
-1. **Ideal Pure Prime Path (Rank‑1 Degradation)**
-
-If only one coherent causal path exists:
-$X_{1}(f)=\alpha e^{-j \Delta \theta} X_{0}(f)$,
-where $\Delta \theta=2\pi f \cdot \Delta\tau$ is the phase shift induced by discrete path‑step offset $\Delta\tau$.
-Under this ideal condition:
-$$
-\det(M) = \langle\lvert X_{0}\rvert ^{2}\rangle\langle\lvert X_{1}\rvert ^{2}\rangle - \lvert \langle X_{0}X_{1}^{*}\rangle\lvert ^{2} \to 0
-\;\Longrightarrow\;
-\mathrm{Rank}(M)=1
-$$
-The minimum eigenvalue collapses: $\lambda_{2}=0$, while the maximum eigenvalue equals the matrix trace: $\lambda_{1}=\mathrm{Tr}(M)$.
-
-2. **Multipath Chaotic Scattering (Full‑Rank Expansion)**
-
-When multiple independent paths or incoherent scattering background noise interfere, cross‑channel coherence degrades:
-$\lvert \langle X_{0}X_{1}^{*}\rangle\rvert ^{2} \ll \langle\lvert X_{0}\rvert ^{2}\rangle\langle\lvert X_{1}\rvert ^{2}\rangle$.
-The matrix expands to full rank:
-$$
-\det(M)>0 \;\Longrightarrow\; \mathrm{Rank}(M)=2
-$$
-The eigenvalue spectrum contracts toward its centre and microscopic eigenvalue‑spacing becomes compressed.
-
-## 3 First‑Order Closed‑Form Solutions and the Heuristic Statistical Bridge
-### 3.1 First‑Order Algebraic Solution (Computational Simplification)
-To satisfy tight streaming‑architecture computational constraints, high‑dimensional iterative solvers and gradient‑descent routines are strictly avoided. Eigenvalues $\lambda_{1},\lambda_{2}$ of $M(f)$ are solved directly using $2\times 2$ matrix algebraic invariants:
-$$
-\lambda^{2}-\mathrm{Tr}(M)\,\lambda+\det(M)=0
-$$
-Raw eigenvalue spacing $\Delta\lambda=\lambda_{1}-\lambda_{2}$ yields an exact single‑pass closed‑form result:
-$$
-\Delta \lambda
-=\sqrt{\mathrm{Tr}(M)^{2}-4 \det(M)}
-=\sqrt{\big(\langle\lvert X_{0}\rvert ^{2}\rangle+\langle\lvert X_{1}\rvert ^{2}\rangle\big)^{2}
--4\big(\langle\lvert X_{0}\rvert ^{2}\rangle\langle\lvert X_{1}\rvert ^{2}\rangle
--\big\lvert \langle X_{0}X_{1}^{*}\rangle\big\rvert ^{2}\big)}
+A & C\\
+C^* & B
+\end{pmatrix},
 $$
 
-Simultaneously compute the local spectral condition number $\kappa(f)$:
-$$
-\kappa(f)=\frac{\lambda_{\mathrm{max}}}{\lambda_{\mathrm{min}}}
-=\frac{\mathrm{Tr}(M)+\Delta\lambda}{\max\big(\mathrm{Tr}(M)-\Delta\lambda,\ \varepsilon\big)}
-\quad(\varepsilon=10^{-7})
-$$
+with
 
-### 3.2 The Heuristic Statistical Bridge to Random Matrix Theory (RMT)
-While a single isolated‑frequency‑bin $2\times2$ matrix supplies only one spacing sample, the collection of spacings across the full generalized spectral ensemble $\{f_{1},f_{2},\dots,f_{N}\}$ forms a statistical population.
-
-Normalize raw spacing by the ensemble‑mean spacing to obtain dimensionless metric:
 $$
-s=\frac{\Delta\lambda}{E[\Delta\lambda]}
+A=\langle|X_0|^2\rangle,\quad
+B=\langle|X_1|^2\rangle,\quad
+C=\langle X_0X_1^*\rangle.
 $$
 
-Under the SRE‑inspired framework, map ensemble statistics onto the heuristic sieve criterion:
+$M$ is Hermitian, $A,B\ge0$, and $|C|^2\le AB$.
 
-| Multi‑Scale Ensemble Feature | Mathematical Target Distribution | Microscopic Spectral Property | Applied Sieve Threshold Range |
+### 2.2 Correct Criterion: Coherence and Determinant
+
+Define the magnitude-squared coherence
+
+$$
+\boxed{
+\gamma^2(f)
+=
+\frac{|C|^2}{AB}
+=
+\frac{|\langle X_0X_1^*\rangle|^2}
+{\langle|X_0|^2\rangle\langle|X_1|^2\rangle}
+}
+$$
+
+For $A>0,B>0$, $\gamma^2\in[0,1]$, and
+
+$$
+\det(M)=AB-|C|^2=AB(1-\gamma^2).
+$$
+
+Thus
+
+| State | $\gamma^2$ | $\det M$ | Rank(M) |
 |---|---|---|---|
-| Pure Causal Flows | Wigner Surmise for GUE: $P(s)=\frac{32}{\pi^2}\,s^{2} e^{-\frac{4}{\pi}s^{2}}$ | Spectral Repulsion: As $s\to0$, $P(s)\to0$. Eigenvalues maintain an exclusion‑zone gap. | Centred around mode $0.886$: $0.4 \le s \le 1.6$ |
-| Chaotic / Divergent Loops | Continuous Poisson Process: $P(s)=e^{-s}$ | Poisson Clustering: As $s\to0$, $P(s)\to1$. Eigenvalues densely cluster once matrix attains full rank. | $s < 0.4$ (chaos), or $\{\kappa(f)\ge \kappa_{\mathrm{threshold}} \;\text{and}\; s>1.6\}$ (divergent loops) |
+| Ideal single coherent path | $\gamma^2=1$ | $0$ | 1 |
+| Partially coherent/multipath | $0<\gamma^2<1$ | $>0$ | 2 |
+| Fully incoherent | $\gamma^2=0$ | $AB$ | 2 |
 
-## 4 Universal Stream Operator Implementation Protocol (Word‑Compatible Layout)
-The discrete‑operator pipeline inside the generalized spectral domain follows this standardized timeline table for broad document‑format compatibility:
+Hence
 
-| | Phase Processing Action and Nodes | Evolutionary Operator Output |
+$$
+\boxed{
+\text{single coherent path}\iff \gamma^2\approx1
+\iff \det M\approx0;
+}
+$$
+
+$$
+\boxed{
+\text{multipath/incoherent}\iff \gamma^2<1
+\iff \det M>0.
+}
+$$
+
+### 2.3 Basic Properties of $\gamma^2$
+
+1. **Gain invariance**: if $X_0\to cX_0$, $X_1\to dX_1$ with $c,d>0$, then $A\to c^2A$, $B\to d^2B$, $|C|^2\to c^2d^2|C|^2$, so $\gamma^2$ is unchanged.
+2. **Finite-sample bias**: finite-window estimates $\hat\gamma^2$ are biased upward at true $\gamma^2=0$. Use Welch/time smoothing and optionally
+   $$
+   \gamma^2_{\mathrm{corr}}
+   =
+   \max\!\left(0,\,
+   \frac{\hat\gamma^2-1/N_w}{1-1/N_w}
+   \right),
+   $$
+   where $N_w$ is the number of independent averaged segments.
+3. **Denominator protection**: when $A$ or $B$ is near zero, use
+   $$
+   \gamma^2
+   =
+   \frac{|C|^2}{AB+\varepsilon}
+   $$
+   or reject the pair if channel energy is below the noise floor.
+
+---
+
+## 3 Auxiliary Statistics: $\Delta\lambda$, $\kappa$, and $s$
+
+### 3.1 Eigenvalues and Condition Number
+
+For the $2\times2$ Hermitian matrix,
+
+$$
+\lambda_{\pm}
+=
+\frac{A+B\pm\Delta\lambda}{2},
+\qquad
+\Delta\lambda
+=
+\sqrt{(A-B)^2+4|C|^2}.
+$$
+
+The closed-form solution of version 1.0 remains valid, but
+
+$$
+\Delta\lambda
+=
+\sqrt{(A-B)^2+4AB\gamma^2}
+$$
+
+depends on both power imbalance $(A-B)$ and coherence $\gamma^2$; it is not a pure coherence measure.
+
+The condition number
+
+$$
+\kappa
+=
+\frac{\lambda_{\max}}{\lambda_{\min}}
+=
+\frac{\operatorname{Tr}M+\Delta\lambda}
+{\max(\operatorname{Tr}M-\Delta\lambda,\varepsilon)}
+$$
+
+also depends on power imbalance. Only after channel power normalization (e.g. $A=B$) does
+
+$$
+\lambda_\pm=A(1\pm\gamma),\qquad
+\kappa=\frac{1+\gamma}{1-\gamma},
+$$
+
+hold, making $\kappa$ monotone in coherence. Therefore **$\kappa$ is auxiliary only and cannot replace $\gamma^2$ equivalently.**
+
+### 3.2 Normalized Spacing $s$
+
+Version 1.0 defined
+
+$$
+s(f)=\frac{\Delta\lambda(f)}{E_f[\Delta\lambda]}.
+$$
+
+This may remain an auxiliary feature for spectral-spacing shape, but cannot be the sole rank/coherence criterion. Counterexample:
+
+- coherent single path: $A=100,B=1,C=10$ gives $\gamma^2=1$, $\Delta\lambda=101$;
+- incoherent full rank: $A=100,B=1,C=0$ gives $\gamma^2=0$, $\Delta\lambda=99$.
+
+Their $s$ values are almost identical while their ranks differ. Therefore the thresholds $s<0.4$ and $0.4\le s\le1.6$ are no longer used as primary classification boundaries.
+
+### 3.3 Positioning of the RMT/GUE/Poisson Mapping
+
+The 1.0 mapping from $s$ to GUE Wigner surmise or Poisson statistics is retained only as a heuristic:
+
+1. whether a single-frequency $2\times2$ matrix is a random-matrix ensemble sample needs additional assumptions;
+2. the distribution of $s$ depends on channel power, window length, noise, and band selection;
+3. the thresholds $0.4$ and $1.6$ are not universal constants derived from first principles.
+
+Thus $s$ and RMT features are auxiliary visualization/gating quantities; the primary criterion is $\gamma^2$.
+
+---
+
+## 4 Streaming Operator Protocol
+
+| Stage | Action | Output |
 |---|---|---|
-| Step 1 | Input $M$‑channel discrete‑state probability or signal streams. | Direct transfer into localized spatial‑baseline projection. |
-| Step 2 | Perform local windowed cross‑spectral correlation over (Node 0…M). | Construct the localized Complex Hermitian Matrix $M(f)$. |
-| Step 3 | Execute first‑order closed‑form algebraic calculation. | Directly solve exact spacing $\Delta\lambda$ and condition number $\kappa(f)$. |
-| Step 4 | Normalize spacing across ensemble to get dimensionless metric $s$. | Evaluate stream slice against heuristic‑sieve boundary conditions. |
-| Step 5 | Construct single‑pass purification mask $\mathrm{Mask}(f)$. | Core matrix multiplication: $Y_{0}(f)=X_{0}(f) \times \mathrm{Mask}(f)$. |
-| Step 6 | Apply inverse‑transform back to discrete spatial / state domain. | Route purified output into normalization engine. |
-| Step 7 | Enforce boundary‑conservation constraints plus window‑blending. | Output: Purified Target Causal Flow. |
+| Step 1 | Input complex time-frequency streams of $M$ channels | local channel pairs |
+| Step 2 | Estimate $A,B,C$ on a sliding window | $2\times2$ cross-spectral matrix per pair |
+| Step 3 | Compute $\gamma^2(f)$ and $\det M$ | primary criterion |
+| Step 4 | Optionally compute $\Delta\lambda,\kappa,s$ | auxiliary features |
+| Step 5 | Build a smooth mask from $\gamma^2$ | purification mask |
+| Step 6 | Apply mask and inverse transform | purified signal flow |
+| Step 7 | Boundary smoothing and energy protection | output |
 
-### 4.1 Mask Formulation and Purification Logic
-The operational mask $\mathrm{Mask}(f)$ serves as the local probability‑hedging engine, generated by evaluating current values of $s$ and $\kappa(f)$:
+### 4.1 Mask Construction
+
 $$
 \mathrm{Mask}(f)=
 \begin{cases}
-1.0, & 0.4 \le s \le 1.6 \quad(\text{Preserve Prime Causal Flow})\\
-1.0-\alpha\,e^{-s}, & s < 0.4 \quad(\text{Ablate Coherent Composite Multipath})\\
-0.01, & \kappa(f)\ge \kappa_{\mathrm{threshold}} \;\text{and}\; s>1.6 \quad(\text{Block Positive‑Feedback Self‑Loops},\;\kappa_{\mathrm{threshold}}=10^4)
+1, & \gamma^2(f)\ge \gamma_{\mathrm{hi}}^2,\\
+T(\gamma^2(f)), & \gamma_{\mathrm{lo}}^2<\gamma^2(f)<\gamma_{\mathrm{hi}}^2,\\
+g_{\min}, & \gamma^2(f)\le \gamma_{\mathrm{lo}}^2,
 \end{cases}
 $$
-where $\alpha$ is an empirical scaling coefficient for tuning local pruning depth.
 
-## 5 Conclusions and Engineering Extensions
-This paper presents a mathematically consistent, robustly‑validated implementation framework inspired by SRE Dynamics, built entirely upon eigenspace‑rank‑variation algebra. Using a $2\times2$ complex‑Hermitian adjacency formulation and extracting structural state via single‑pass closed‑form algebra, this architecture eliminates costly matrix‑inversion operations and constitutes an optimal solution under tight computational‑resource constraints.
+where $0\le g_{\min}\le1$, $T$ is a monotone transition, and $\gamma_{\mathrm{lo}}^2,\gamma_{\mathrm{hi}}^2$ must be calibrated from a noise model or development set, not treated as universal constants. One simple choice:
 
-### 5.1 Cross‑Industry Engineering Outlook
-Since this toolbox contains no hard‑coded physical or time‑dependent variables, it acts as a generic multi‑channel stream‑purifier with broad applicability:
+$$
+T(\gamma^2)
+=
+g_{\min}+(1-g_{\min})
+\frac{\gamma^2-\gamma_{\mathrm{lo}}^2}
+{\gamma_{\mathrm{hi}}^2-\gamma_{\mathrm{lo}}^2}.
+$$
 
-1. **Next‑Generation Telecommunications (6G Massive MIMO)**: Integrable into digital front‑end (DFE) baseband processors. Separates line‑of‑sight (LOS) signal components from dense urban non‑line‑of‑sight (NLOS) multipath reflections; improves channel‑decoding efficiency without heavy computational overhead.
-2. **Advanced Radar and Coherent‑Jamming Mitigation**: By inspecting ensemble spacing statistics, radar‑processing nodes can instantly detect deceptive coherent‑jamming loops (which force local matrix into artificial full‑rank or heavily‑skewed condition‑number states) and dynamically ablate interference while preserving genuine target‑echo integrity.
+$\kappa$ and $s$ may form an auxiliary branch (e.g. a more conservative attenuation when $\gamma^2$ is near threshold and $s$ is anomalous), but must not alone trigger the main mask.
+
+---
+
+## 5 Scope of Local vs Global Processing
+
+| Scenario | Local $2\times2$ | Global $N\times N$ |
+|---|---|---|
+| Large array, streaming, real-time | low complexity, easy parallelism | eigen-decomposition expensive, high latency |
+| Nonstationary/rapidly varying multipath | short window tracks local change | global averaging smooths transients |
+| Distributed/edge nodes | only adjacent-channel communication | requires global synchronization and aggregation |
+| Weak signals, multiple sources, long-range coherence | limited two-channel information | resolves more sources, higher statistical efficiency |
+| Need globally consistent topology | local decisions may conflict | yields global coherence structure |
+
+Localization is advantageous when the local correlation time is shorter than the global window, the array is large enough that $O(N^3)$ decomposition is unacceptable, and multipath is approximately locally stationary. Conversely, if multi-source separation or a global coherence tensor is required, a local $2\times2$ block contains insufficient information.
+
+---
+
+## 6 Experimental Validation Protocol
+
+No measured results are claimed here. Validation should include:
+
+### 6.1 Synthetic Data
+
+1. Coherent single path:
+   $$
+   X_1(f)=\alpha e^{-j\Delta\theta(f)}X_0(f);
+   $$
+2. Multipath:
+   $$
+   X_1(f)=\alpha e^{-j\Delta\theta(f)}X_0(f)
+   +\sum_k \beta_k e^{-j\phi_k}X_k(f)+\eta(f).
+   $$
+
+Vary SNR, channel power ratio $\alpha$, number of multipaths/reverberation time, window length, and averaging segments $N_w$.
+
+### 6.2 Comparison Metrics
+
+Compare primary $\gamma^2/\det M$, auxiliary $s$, raw and power-normalized $\kappa$, and the 1.0 $s$-threshold method. Report ROC/AUC, detection probability vs false alarm, robustness to channel gain scaling, and sensitivity to SNR and $N_w$.
+
+### 6.3 Local vs Global
+
+On the same data, compare local $2\times2$ decisions with the full $N\times N$ coherence matrix: accuracy, runtime, memory, and decision consistency.
+
+### 6.4 Real Multipath Data
+
+Suggested data: underwater acoustic/fjord multipath recordings, room impulse responses/microphone arrays, controlled reverberation experiments. If used for downstream denoising, report SNR, STOI/PESQ, transient distortion, and latency in addition to classification accuracy.
+
+---
+
+## 7 Limitations and Conclusion
+
+### 7.1 Limitations
+
+1. Finite-sample $\gamma^2$ is biased; need bias correction or sufficient averaging.
+2. When $A$ or $B$ is near zero, coherence needs regularization.
+3. Local $2\times2$ cannot by itself resolve multiple sources.
+4. Thresholds $\gamma_{\mathrm{lo}}^2,\gamma_{\mathrm{hi}}^2$ depend on the noise environment; they are not universal constants.
+5. The RMT/GUE/Poisson mapping is heuristic, not a rigorous universal theory.
+6. No complete experimental results are provided here; “robustly verified” is not claimed.
+
+### 7.2 Conclusion
+
+This revision retains the local $2\times2$ cross-spectral matrix, closed-form solution, and streaming architecture of version 1.0, while establishing that:
+
+- the primary single-path/multipath criterion is the magnitude-squared coherence $\gamma^2$ or equivalently $\det M$;
+- $s$ and $\kappa$ are auxiliary features only;
+- localization has conditional advantages over globalization;
+- synthetic and real multipath experiments are required before claiming efficacy.
+
+This version therefore presents a self-consistent, testable architecture proposal, not a completed engineering validation.
 
 <div style="page-break-after: always;"></div>
 
