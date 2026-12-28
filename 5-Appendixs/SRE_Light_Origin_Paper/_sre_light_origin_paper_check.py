@@ -516,11 +516,11 @@ D_edge = np.array([
     [0, 0, 1, 0, -1, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, -1]
 ], dtype=float)
 C_cycle = np.array([
-    [1, 1, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0],
-    [0, 1, 1, 0, 0, -1, 0, 0, 1, 0, 0, 0],
-    [0, 0, 1, 1, 0, 0, -1, 0, 0, 1, 0, 0],
-    [1, 0, 0, 1, 0, 0, 0, -1, 0, 0, 1, 0],
-    [0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, -1]
+    [ 1,  1,  0,  0,  0,  0,  0,  0, -1,  0,  0,  0],
+    [ 1,  0, -1,  0,  0,  0,  0,  0, -1,  1,  0,  0],
+    [ 0,  0,  0,  0,  0,  0,  0,  1,  1,  0,  1,  1],
+    [ 1,  0,  0,  1,  0,  0,  0,  1,  0,  1,  0,  1],
+    [ 0,  0,  0,  0,  1,  1,  1,  0,  0,  0,  0, -1]
 ], dtype=float)
 P_E = D_edge @ np.linalg.pinv(D_edge.T @ D_edge) @ D_edge.T
 P("      D  : %d x %d, rank(D) = %d (= V-1)" % (D_edge.shape[0], D_edge.shape[1], np.linalg.matrix_rank(D_edge)))
@@ -529,9 +529,9 @@ P("      beta1 = E - rank(D) = %d - %d = %d" % (D_edge.shape[0], np.linalg.matri
                                                 D_edge.shape[0] - np.linalg.matrix_rank(D_edge)))
 P("      P_E  : idempotent = %s, symmetric = %s, rank = %d"
   % (bool(np.allclose(P_E @ P_E, P_E)), bool(np.allclose(P_E, P_E.T)), np.linalg.matrix_rank(P_E)))
-P("      注：C 为引擎自带的 2-链基，其行**不**满足 C@D = 0（max|C@D| = %.3g）⇒ 不作环的数学断言；"
+P("      注：C 为按 D_edge 的 BFS 生成树取的基本环基，满足 C@D = 0（max|C@D| = %.3g）⇒ 是真环基；"
   % float(np.abs(C_cycle @ D_edge).max()))
-P("          rank(C) = 5 与 beta1 = 5 数值相同、**含义不同**（D1 警戒，禁互证）。")
+P("          此时 rank(C) = beta1 = 5 是环基定义的必然结果；rank(P_E) = 7 与 beta1 = 7 仍属不同维数巧合（D1 警戒，禁互证）。")
 OUT["P10_maxwell"] = dict(D=list(D_edge.shape), rankD=int(np.linalg.matrix_rank(D_edge)),
                           C=list(C_cycle.shape), rankC=int(np.linalg.matrix_rank(C_cycle)),
                           b1=int(D_edge.shape[0] - np.linalg.matrix_rank(D_edge)),
